@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timeline – ALAALA!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- style.css gives this page the same header as the other pages -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="timeline.css">
+</head>
+<body class="tl-page">
+
+<header>
+  <div class="brand">
+    <img src="./Images/ALAALA_LOGO.png" alt="ALAALA!">
+    <p class="tagline">A Local Archive and Access Guide to Historical Landmarks across Batangas</p>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="timeline.html" class="active">Timeline</a>
+  </nav>
+</header>
+
+<!-- The event shown here is filled in by timeline.js -->
+<main class="stage" id="stage" aria-live="polite">
+  <h1 class="tl-title">The Moments that shaped Batangas</h1>
+
+  <div class="tl-left">
+    <div class="year anim" id="year"></div>
+    <div class="era anim" id="era"></div>
+    <figure class="figure anim">
+      <div class="img-wrap"><img id="img" src="" alt=""></div>
+      <figcaption id="caption"></figcaption>
+    </figure>
+  </div>
+
+  <div class="tl-right">
+    <p class="text anim" id="text"></p>
+  </div>
+</main>
+
+<div class="tl-bar" role="group" aria-label="Timeline">
+  <div class="tl-head">
+    <span>Explore the timeline</span>
+    <span>Select a year to switch events</span>
+  </div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+</div>
+
+<script src="timeline.js"></script>
+</body>
+</html>

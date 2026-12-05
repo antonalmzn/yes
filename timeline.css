@@ -1,0 +1,132 @@
+:root { --bg: #213d36; --bar: #1a342c; --cream: #e6d7be; }
+
+body.tl-page {
+  background: var(--bar);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Lexend", Arial, sans-serif;
+}
+.tl-page header { background: var(--bar); border-bottom: 0; }
+
+/* ---------- Main stage ---------- */
+.stage {
+
+  flex: 1;
+  background:
+    radial-gradient(ellipse at 72% 50%, rgba(201, 164, 92, .25) 0%, transparent 55%),
+    radial-gradient(ellipse at 8% 8%, rgba(90, 150, 125, .28) 0%, transparent 50%),
+    var(--bg);
+  color: var(--cream);
+  display: grid;
+  grid-template-columns: minmax(280px, 440px) 1fr;
+  grid-template-rows: auto 1fr;
+  column-gap: 7%;
+  padding: 28px 6% 44px;
+  overflow: hidden;            /* hides the sideways movement while animating */
+  
+}
+.tl-title {
+  grid-column: 1 / -1;
+  font: 400 clamp(26px, 3vw, 36px) "Playfair Display", Georgia, serif;
+  color: #fff;
+  margin-bottom: 8px;
+}
+.year {
+  font: 500 clamp(64px, 8vw, 96px) / 1 "Lexend", sans-serif;
+  letter-spacing: .02em;
+  color: var(--cream);
+}
+.era {
+  margin: 6px 0 14px;
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.img-wrap { overflow: hidden; aspect-ratio: 16 / 9; background: #16302a; }
+.img-wrap img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  transform: scale(1);
+  transition: transform 1.4s cubic-bezier(.2, .7, .2, 1);
+}
+.figure { margin: 0; }
+.figure figcaption { margin-top: 10px; font-size: 12px; letter-spacing: .05em; }
+
+.tl-right { display: flex; align-items: center; justify-content: center; }
+.text {
+  max-width: 640px;
+  text-align: center;
+  font-size: clamp(18px, 2.1vw, 28px);
+  line-height: 1.55;
+  letter-spacing: .03em;
+  color: var(--cream);
+}
+
+/* ---------- Animation when switching events ----------
+   1. .out      -> old content fades and slides away
+   2. .in-start -> new content is parked on the opposite side
+   3. both removed -> new content slides in, one item after another */
+.anim {
+  transition: opacity .6s ease, transform .7s cubic-bezier(.2, .7, .2, 1);
+  transition-delay: var(--delay, 0s);
+}
+.year   { --delay: 0s; }
+.era    { --delay: .08s; }
+.figure { --delay: .16s; }
+.text   { --delay: .24s; }
+
+.stage.out .anim {
+  opacity: 0;
+  transform: translateX(calc(var(--dir, 1) * -40px));
+  transition-duration: .35s;
+  transition-delay: 0s;
+}
+.stage.in-start .anim {
+  opacity: 0;
+  transform: translateX(calc(var(--dir, 1) * 40px));
+  transition: none;
+}
+.stage.in-start .img-wrap img { transform: scale(1.15); transition: none; }
+
+/* ---------- Bottom timeline bar ---------- */
+.tl-bar { background: var(--bar); padding: 18px 4% 28px; }
+.tl-head {
+  display: flex; justify-content: space-between; gap: 16px;
+  font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--cream); margin-bottom: 14px;
+}
+.tabs { display: flex; gap: 8px; }
+.tab {
+  flex: 1; min-width: 0;
+  background: none; border: 0; padding: 0;
+  text-align: left; cursor: pointer; color: #fff;
+  opacity: .5; transition: opacity .3s;
+}
+.tab:hover, .tab.active { opacity: 1; }
+.tab .bar {
+  display: block; position: relative; height: 2px; margin-bottom: 12px;
+  background: rgba(230, 215, 190, .35); transition: height .3s;
+}
+.tab.active .bar { height: 4px; }
+.tab .bar::after {          /* the bar that fills in on the active tab */
+  content: ""; position: absolute; inset: 0; background: var(--cream);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .7s cubic-bezier(.2, .7, .2, 1);
+}
+.tab.active .bar::after { transform: scaleX(1); }
+.tab-year  { display: block; font: 500 18px "Lexend", sans-serif; color: var(--cream); }
+.tab-label { display: block; margin-top: 2px; font: 12px "Playfair Display", Georgia, serif; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 800px) {
+  .stage { grid-template-columns: 1fr; grid-template-rows: auto; padding: 24px 6% 36px; }
+  .tl-right { margin-top: 24px; }
+  .tabs { overflow-x: auto; padding-bottom: 6px; }
+  .tab { flex: 0 0 120px; }
+  .tl-head span:last-child { display: none; }
+}
+
+/* Visitors who turn animations off in their settings */
+@media (prefers-reduced-motion: reduce) {
+  .anim, .img-wrap img, .tab .bar::after { transition: none !important; }
+}

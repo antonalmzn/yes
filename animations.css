@@ -1,0 +1,40 @@
+/* ===== ALAALA! animations ===== */
+
+/* 1. Page-load animation: header fades in, hero text rises one after another */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+header { animation: fadeIn 1s ease both; }
+.content .eyebrow { animation: fadeUp .9s ease .3s both; }
+.content h1       { animation: fadeUp .9s ease .5s both; }
+.content .desc    { animation: fadeUp .9s ease .7s both; }
+.content .btn     { animation: fadeUp .9s ease .9s both; }
+
+/* 2. Scroll reveal: elements fade up when they enter the screen.
+      animations.js adds the .reveal class, then .in when visible. */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .8s ease, transform .8s ease;
+  transition-delay: var(--d, 0s);
+}
+.reveal.in { opacity: 1; transform: none; }
+
+/* 3. Hover effects */
+.card-link { overflow: hidden; }
+.card img { transition: transform .6s ease; }
+.card-link:hover img { transform: scale(1.05); }
+.card h3 { transition: color .3s; }
+.card-link:hover h3 { color: #b5472f; }
+
+.btn, .cta-btn { transition: transform .25s ease, box-shadow .25s ease, background .25s ease; }
+.btn:hover, .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,.35); }
+
+nav a { transition: opacity .25s; }
+nav a:hover { opacity: .7; }
+
+/* 4. Respect visitors who turn animations off in their system settings */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
